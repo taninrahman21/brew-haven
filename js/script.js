@@ -100,6 +100,8 @@ const navbar = document.getElementById("navbar");
 const ctaButton = document.getElementById("cta-button");
 const categoryButtons = document.querySelectorAll(".category-btn");
 const menuGrid = document.getElementById("menu-grid");
+const contactForm = document.getElementById("contact-form");
+const newsletterForm = document.getElementById("newsletter-form");
 
 // Mobile Navivation Toogle
 hamburger.addEventListener("click", () => {
@@ -186,7 +188,7 @@ const observer = new IntersectionObserver((entries) => {
 // Observe elements for animation
 document.addEventListener("DOMContentLoaded", () => {
   const animateElements = document.querySelectorAll(
-    ".stat-item, .about-img, .service-card"
+    ".stat-item, .about-img, .contact-form, .contact-info, .service-card, .blog-card, .gallery-item"
   );
   animateElements.forEach((el) => {
     el.style.opacity = "0";
@@ -203,4 +205,126 @@ window.addEventListener("scroll", () => {
   if (hero) {
     hero.style.transform = `translateY(${scrolled * 0.5}px)`;
   }
+});
+
+// Gallery hover effects
+document.addEventListener("DOMContentLoaded", () => {
+  const galleryItems = document.querySelectorAll(".gallery-item");
+
+  galleryItems.forEach((item) => {
+    item.addEventListener("mouseenter", () => {
+      item.style.transform = "scale(1.05)";
+    });
+
+    item.addEventListener("mouseleave", () => {
+      item.style.transform = "scale(1)";
+    });
+  });
+});
+
+// Testimonials slider
+let currentTestimonial = 0;
+const testimonials = document.querySelectorAll(".testimonial-card");
+const dots = document.querySelectorAll(".dot");
+
+function showTestimonial(index) {
+  testimonials.forEach((testimonial) => {
+    testimonial.classList.remove("active");
+  });
+
+  // Remove active class from all dots
+  dots.forEach((dot) => {
+    dot.classList.remove("active");
+  });
+
+  // Show current testimonial and activate dot
+  testimonials[index].classList.add("active");
+  dots[index].classList.add("active");
+}
+
+// Auto slide testimonials
+function autoSlideTestimonials() {
+  currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+  showTestimonial(currentTestimonial);
+}
+
+setInterval(autoSlideTestimonials, 5000);
+
+// Event listeners for dots
+dots.forEach((dot, index) => {
+  dot.addEventListener("click", () => {
+    currentTestimonial = index;
+    showTestimonial(currentTestimonial);
+  });
+});
+
+// Contact form handling
+contactForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+
+  // Simple form validation
+  if (name && email && message) {
+    // Simulate form submission
+    alert("Thank you for your message! We'll get back to you soon.");
+    contactForm.reset();
+  } else {
+    alert("Please fill in all fields.");
+  }
+});
+
+// Newsletter form handling
+newsletterForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const email = e.target.querySelector(".newsletter-input").value;
+
+  if (email) {
+    alert("Thank you for subscribing to our newsletter!");
+    newsletterForm.reset();
+  } else {
+    alert("Please enter a valid email address.");
+  }
+});
+
+// Service cards hover animation
+document.addEventListener("DOMContentLoaded", () => {
+  const serviceCards = document.querySelectorAll(".service-card");
+
+  serviceCards.forEach((card) => {
+    card.addEventListener("mouseenter", () => {
+      card.style.transform = "translateY(-10px) scale(1.02)";
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "translateY(0) scale(1)";
+    });
+  });
+});
+
+// Add smooth reveal animation for section titles
+const sectionTitles = document.querySelectorAll(".section-title");
+sectionTitles.forEach((title) => {
+  title.style.opacity = "0";
+  title.style.transform = "translateY(20px)";
+  title.style.transition = "all 0.8s cubic-bezier(0.4, 0, 0.2, 1)";
+  observer.observe(title);
+});
+
+// Initialize all animations and effects
+document.addEventListener("DOMContentLoaded", () => {
+  // Add entrance animation to hero content
+  setTimeout(() => {
+    const heroContent = document.querySelector(".hero-content");
+    if (heroContent) {
+      heroContent.style.opacity = "1";
+      heroContent.style.transform = "translateY(0)";
+    }
+  }, 300);
+
+  // Initialize testimonials
+  showTestimonial(0);
 });
